@@ -28,6 +28,13 @@ score4 = 0
 scoreT = 0
 ts2 = "0/14"
 ts = "0/14"
+
+climbs = {}
+with open ("2026.json", "r") as file:
+	climbs = json.load(file)
+
+n_rows = 16
+
 slider = ui.slider(min=0, max=1, step=1/14, value = 0)
 slider.visible = False
 slider2 = ui.slider(min=0, max=1, step=1/14, value = 0)
@@ -36,6 +43,8 @@ slider3 = ui.slider(min=0, max=1, step=1/14, value = 0)
 slider3.visible = False
 slider4 = ui.slider(min=0, max=1, step=1/16, value = 0)
 slider4.visible = False
+
+sliders = [slider, slider2, slider3, slider4]
 with ui.row().style("gap: 4.5rem"):
 	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider, "value").classes("w-64")
 	ui.space()
@@ -45,21 +54,31 @@ with ui.row().style("gap: 4.5rem"):
 	ui.space()
 	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider4, "value").classes("w-64")
 
-def on_check(event):
-	global score
-	global scoreT
-	if event.value:
-		score += 1
-		scoreT += 1
-		#slider.value += 0.05
-	else:
-		score += -1
-		scoreT += -1
-		#slider.value += -0.05
-	sliderT.value = scoreT/58
-	slider.value = score/14
-	ts = str(score) + "/14"
-	total.text = ts
+def update(list, i, event, per):
+	#ui.notify(list)
+	list[i]["done"] = event.value
+	score = sum(1 for x in list if x["done"])
+	#ui.notify(sliders[per])
+	sliders[per].value = score/len(list)
+	sub_score = 0
+	for climber in climbs:
+		climber = climbs[climber]
+		#ui.notify(climber)
+		sub_score += sum(1 for x in climber if x["done"])
+	sliderT.value = sub_score/58
+#	global score
+#	global scoreT
+#	if event.value:
+#		score += 1
+#		scoreT += 1
+#	else:
+#		score += -1
+#		scoreT += -1
+	#sliderT.value = scoreT/58
+	#slider.value = score/14
+	#ts = str(score) + "/14"
+	#total.text = ts
+
 def on_check2(event):
 	global score2
 	global scoreT
@@ -102,25 +121,20 @@ def on_check4(event):
 	ts = str(score4)+"/16"
 	total4.text = ts
 
-climbs = {}
-with open ("2026.json", "r") as file:
-	climbs = json.load(file)
 
-n_rows = 16
-
-def climb_to_ui(list, i, checkV, james = False):
+def climb_to_ui(list, i, per, james = False):
 	if i >= len(list):
 		ui.label("").classes("w-92")
 	else:
 		if james:
-			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change=checkV)
+			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per))
 		else:
-			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change=checkV).classes("w-92")
+			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per)).classes("w-92")
 for i in range(0, n_rows):
 	with ui.row().style("gap: 2rem"):
 		ui.space()
-		climb_to_ui(climbs["edie"], i, on_check)
-		climb_to_ui(climbs["chris"], i, on_check2)
-		climb_to_ui(climbs["carrie"], i, on_check3)
-		climb_to_ui(climbs["james"], i, on_check4, True)
+		climb_to_ui(climbs["edie"], i, 0)
+		climb_to_ui(climbs["chris"], i, 1)
+		climb_to_ui(climbs["carrie"], i, 2)
+		climb_to_ui(climbs["james"], i, 3, True)
 ui.run()

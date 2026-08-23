@@ -1,6 +1,7 @@
 from nicegui import ui
 import json
 from pathlib import Path
+import shutil
 
 climbs = {}
 
@@ -74,6 +75,8 @@ def update(list, i, event, per):
 		sub_score += sum(1 for x in climber if x["done"])
 	sliderT.value = sub_score/58
 	totals[per].text = str(score) + "/" + str(len(list))
+	if Path("save_data.json").exists():
+		shutil.copy("save_data.json", "save_data_bake.json")
 	with open("save_data.json", "w") as file:
 		json.dump(climbs, file, indent = 4)
 

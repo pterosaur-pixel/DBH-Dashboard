@@ -1,6 +1,13 @@
 from nicegui import ui
 import json
 
+
+climbs = {}
+with open ("2026.json", "r") as file:
+	climbs = json.load(file)
+
+n_rows = 16
+
 with ui.row().classes("w-full justify-center items-center"):
 	ui.image("./DBHLogo-M.png").props("fit=scale-down").classes("w-30 h-30")
 	ui.label("Donkey Butt Heck 2026").classes("text-5xl font-bold w-100 text-center")
@@ -17,10 +24,12 @@ with ui.row().style("gap: 6.5rem"):
 	ui.label("James")
 with ui.row().style("gap: 6.5rem"):
 	ui.space()
-	total = ui.label("0/14").classes("w-74.5")
-	total2 = ui.label("0/14").classes("w-74.5")
-	total3 = ui.label("0/14").classes("w-74.5")
-	total4 = ui.label("0/16")
+	total = ui.label("0/" + str(len(climbs["edie"]))).classes("w-74.5")
+	total2 = ui.label("0/" + str(len(climbs["chris"]))).classes("w-74.5")
+	total3 = ui.label("0/" + str(len(climbs["carrie"]))).classes("w-74.5")
+	total4 = ui.label("0/" + str(len(climbs["james"])))
+
+totals = [total, total2, total3, total4]
 score = 0
 score2 = 0
 score3 = 0
@@ -29,11 +38,6 @@ scoreT = 0
 ts2 = "0/14"
 ts = "0/14"
 
-climbs = {}
-with open ("2026.json", "r") as file:
-	climbs = json.load(file)
-
-n_rows = 16
 
 slider = ui.slider(min=0, max=1, step=1/14, value = 0)
 slider.visible = False
@@ -55,17 +59,15 @@ with ui.row().style("gap: 4.5rem"):
 	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider4, "value").classes("w-64")
 
 def update(list, i, event, per):
-	#ui.notify(list)
 	list[i]["done"] = event.value
 	score = sum(1 for x in list if x["done"])
-	#ui.notify(sliders[per])
 	sliders[per].value = score/len(list)
 	sub_score = 0
 	for climber in climbs:
 		climber = climbs[climber]
-		#ui.notify(climber)
 		sub_score += sum(1 for x in climber if x["done"])
 	sliderT.value = sub_score/58
+	totals[per].text = str(score) + "/" + str(len(list))
 #	global score
 #	global scoreT
 #	if event.value:

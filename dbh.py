@@ -1,4 +1,5 @@
 from nicegui import ui
+import json
 
 with ui.row().classes("w-full justify-center items-center"):
 	ui.image("./DBHLogo-M.png").props("fit=scale-down").classes("w-30 h-30")
@@ -101,132 +102,25 @@ def on_check4(event):
 	ts = str(score4)+"/16"
 	total4.text = ts
 
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 8 | Grade: 5.10b", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 7 | Grade: 5.11c", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 2 | Grade: 5.9", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 1 | Grade: 5.13b", on_change=on_check4)
+climbs = {}
+with open ("2026.json", "r") as file:
+	climbs = json.load(file)
 
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 10 | Grade: 5.10d", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 9 | Grade: 5.10d", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 3 | Grade: 5.10a", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 1 | Grade: 5.11a", on_change=on_check4)
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 11 | Grade: 5.7", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 12 | Grade: 5.10c", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 6 | Grade: 5.10b", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 2 | Grade: 5.11b", on_change=on_check4)
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 11 | Grade: 5.11a", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 13 | Grade: 5.11b", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 8 | Grade: 5.11d", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 3 | Grade: 5.12a", on_change=on_check4)
+n_rows = 16
 
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 13 | Grade: 5.10a", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 20 | Grade: 5.10b", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 12 | Grade: 5.12a", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 4 | Grade: 5.11c", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 15 | Grade: 5.10b", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 20 | Grade: 5.8", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 14 | Grade: 5.9", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 4 | Grade: 5.12d", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 16 | Grade: 5.11a", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 21 | Grade: 5.11b", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 15 | Grade: 5.11c", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 5 | Grade: 5.10c", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 16 | Grade: 5.6", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 23 | Grade: 5.9", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 22 | Grade: 5.6", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 5 | Grade: 5.12c", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 17 | Grade: 5.11b", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 23 | Grade: 5.11d", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 22 | Grade: 5.10a", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 6 | Grade: 5.11d", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 17 | Grade: 5.6", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 26 | Grade: 5.8", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 26 | Grade: 5.11d", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 7 | Grade: 5.12c", on_change=on_check4)
-
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 21 | Grade: 5.8", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 27 | Grade: 5.11c", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 28 | Grade: 5.12a", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 9 | Grade: 5.13a", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 25 | Grade: 5.10a", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 28 | Grade: 5.11a", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 29 | Grade: 5.12b", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 10 | Grade: 5.12a", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 27 | Grade: 5.10a", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 29 | Grade: 5.10c", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 31 | Grade: 5.10d", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 14 | Grade: 5.12b", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.checkbox("Lane: 30 | Grade: 5.7", on_change=on_check).classes("w-92")
-	ui.checkbox("Lane: 30 | Grade: 5.11b", on_change=on_check2).classes("w-92")
-	ui.checkbox("Lane: 31 | Grade: 5.9", on_change=on_check3).classes("w-92")
-	ui.checkbox("Lane: 24 | Grade: 5.12d", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.label("").classes("w-92")
-	ui.label("").classes("w-92")
-	ui.label("").classes("w-92")
-	ui.checkbox("Lane: 24 | Grade: 5.10c", on_change=on_check4)
-
-with ui.row().style("gap: 2rem"):
-	ui.space()
-	ui.label("").classes("w-92")
-	ui.label("").classes("w-92")
-	ui.label("").classes("w-92")
-	ui.checkbox("Lane: 25 | Grade: 5.12c", on_change=on_check4)
-
-#ui.checkbox("Lane: 10 | Grade: 5.10d", on_change=on_check)
-#ui.checkbox("Lane: 11 | Grade: 5.7", on_change=on_check)
-#ui.checkbox("Lane: 11 | Grade: 5.11a", on_change=on_check)
-#ui.checkbox("Lane: 13 | Grade: 5.10a", on_change=on_check)
-#ui.checkbox("Lane: 15 | Grade: 5.10b", on_change=on_check)
-#ui.checkbox("Lane: 16 | Grade: 5.11a", on_change=on_check)
-#ui.checkbox("Lane: 16 | Grade: 5.6", on_change=on_check)
-#ui.checkbox("Lane: 17 | Grade: 5.11b", on_change=on_check)
-#ui.checkbox("Lane: 17 | Grade: 5.6", on_change=on_check)
-#ui.checkbox("Lane: 21 | Grade: 5.8", on_change=on_check)
-#ui.checkbox("Lane: 25 | Grade: 5.10a", on_change=on_check)
-#ui.checkbox("Lane: 27 | Grade: 5.10a", on_change=on_check)
-
-#slider = ui.slider(min=0, max=0.7, step=0.05, value = 0)
-#ui.linear_progress().bind_value_from(slider, "value")
-
+def climb_to_ui(list, i, checkV, james = False):
+	if i >= len(list):
+		ui.label("").classes("w-92")
+	else:
+		if james:
+			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change=checkV)
+		else:
+			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change=checkV).classes("w-92")
+for i in range(0, n_rows):
+	with ui.row().style("gap: 2rem"):
+		ui.space()
+		climb_to_ui(climbs["edie"], i, on_check)
+		climb_to_ui(climbs["chris"], i, on_check2)
+		climb_to_ui(climbs["carrie"], i, on_check3)
+		climb_to_ui(climbs["james"], i, on_check4, True)
 ui.run()
-#

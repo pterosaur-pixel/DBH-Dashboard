@@ -1,9 +1,15 @@
 from nicegui import ui
 import json
-
+from pathlib import Path
 
 climbs = {}
-with open ("2026.json", "r") as file:
+
+if Path("save_data.json").exists():
+	file_name = "save_data.json"
+else:
+	file_name = "2026.json"
+
+with open (file_name, "r") as file:
 	climbs = json.load(file)
 
 n_rows = 16
@@ -68,15 +74,18 @@ def update(list, i, event, per):
 		sub_score += sum(1 for x in climber if x["done"])
 	sliderT.value = sub_score/58
 	totals[per].text = str(score) + "/" + str(len(list))
+	with open("save_data.json", "w") as file:
+		json.dump(climbs, file, indent = 4)
 
 def climb_to_ui(list, i, per, james = False):
 	if i >= len(list):
 		ui.label("").classes("w-92")
 	else:
 		if james:
-			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per))
+			checkbox = ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per))
 		else:
-			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per)).classes("w-92")
+			checkbox = ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per)).classes("w-92")
+		checkbox.value = list[i]["done"]
 
 for i in range(0, n_rows):
 	with ui.row().style("gap: 2rem"):

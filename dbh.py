@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import shutil
 
-climbs = {}
+climbers = {}
 
 if Path("save_data.json").exists():
 	file_name = "save_data.json"
@@ -11,80 +11,83 @@ else:
 	file_name = "2026.json"
 
 with open (file_name, "r") as file:
-	climbs = json.load(file)
+	data = json.load(file)
+	climbers = data["climbers"]
 
-n_rows = 16
+n_rows = 0
+t_climbs = 0
+for climber in climbers:
+	climbs = climber["climbs"]
+	t_climbs += len(climbs)
+	if len(climbs) > n_rows:
+		n_rows = len(climbs)
+
 
 with ui.row().classes("w-full justify-center items-center"):
 	ui.image("./DBHLogo-M.png").props("fit=scale-down").classes("w-30 h-30")
 	ui.label("Donkey Butt Heck 2026").classes("text-5xl font-bold w-100 text-center")
 	ui.image("./DBHLogo.png").props("fit=scale-down").classes("w-30 h-30")
 
-sliderT = ui.slider(min=0, max=1, step=1/58, value=0)
+sliderT = ui.slider(min=0, max=1, value=0)
 sliderT.visible = False
 ui.linear_progress(show_value = False, size="35px", color="#778899").bind_value_from(sliderT, "value").classes("w-full")
+
+def is_last_climber(climber):
+	return climber == climbers[-1]
+
 with ui.row().style("gap: 6.5rem"):
 	ui.space()
-	ui.label("Edie").classes("w-74")
-	ui.label("Chris").classes("w-74")
-	ui.label("Carrie").classes("w-74")
-	ui.label("James")
+	for climber in climbers:
+		label = ui.label(climber["name"])
+		if not is_last_climber(climber):
+			label.classes("w-74")
+
+totals = []
+
 with ui.row().style("gap: 6.5rem"):
 	ui.space()
-	total = ui.label("0/" + str(len(climbs["edie"]))).classes("w-74.5")
-	total2 = ui.label("0/" + str(len(climbs["chris"]))).classes("w-74.5")
-	total3 = ui.label("0/" + str(len(climbs["carrie"]))).classes("w-74.5")
-	total4 = ui.label("0/" + str(len(climbs["james"])))
+	for climber in climbers:
+		total = ui.label("0/" + str(len(climber["climbs"])))
+		if not is_last_climber(climber):
+			total.classes("w-74.5")
+		totals.append(total)
 
-totals = [total, total2, total3, total4]
-score = 0
-score2 = 0
-score3 = 0
-score4 = 0
-scoreT = 0
-ts2 = "0/14"
-ts = "0/14"
+sliders = []
 
+for climber in climbers:
+	slider = ui.slider(min=0, max=1, value = 0)
+	slider.visible = False
+	sliders.append(slider)
 
-slider = ui.slider(min=0, max=1, step=1/14, value = 0)
-slider.visible = False
-slider2 = ui.slider(min=0, max=1, step=1/14, value = 0)
-slider2.visible = False
-slider3 = ui.slider(min=0, max=1, step=1/14, value = 0)
-slider3.visible = False
-slider4 = ui.slider(min=0, max=1, step=1/16, value = 0)
-slider4.visible = False
-
-sliders = [slider, slider2, slider3, slider4]
 with ui.row().style("gap: 4.5rem"):
-	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider, "value").classes("w-64")
-	ui.space()
-	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider2, "value").classes("w-64")
-	ui.space()
-	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider3, "value").classes("w-64")
-	ui.space()
-	ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(slider4, "value").classes("w-64")
+	counter = 0
+	for climber in climbers:
+		ui.linear_progress(show_value = False, size="20px", color="#778899").bind_value_from(sliders[counter], "value").classes("w-64")
+		if not is_last_climber(climber):
+			ui.space()
+		counter += 1
 
 def update(list, i, event, per):
 	list[i]["done"] = event.value
 	score = sum(1 for x in list if x["done"])
 	sliders[per].value = score/len(list)
 	sub_score = 0
-	for climber in climbs:
-		climber = climbs[climber]
-		sub_score += sum(1 for x in climber if x["done"])
-	sliderT.value = sub_score/58
+	for climber in climbers:
+		climbs = climber["climbs"]
+		sub_score += sum(1 for x in climbs if x["done"])
+	sliderT.value = sub_score/t_climbs
 	totals[per].text = str(score) + "/" + str(len(list))
 	if Path("save_data.json").exists():
 		shutil.copy("save_data.json", "save_data_bake.json")
 	with open("save_data.json", "w") as file:
-		json.dump(climbs, file, indent = 4)
+		json.dump(data, file, indent = 4)
 
-def climb_to_ui(list, i, per, james = False):
+def climb_to_ui(climber, i, per):
+	list = climber["climbs"]
 	if i >= len(list):
 		ui.label("").classes("w-92")
 	else:
-		if james:
+		if is_last_climber(climber):
 			checkbox = ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per))
 		else:
 			checkbox = ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per)).classes("w-92")
@@ -93,8 +96,8 @@ def climb_to_ui(list, i, per, james = False):
 for i in range(0, n_rows):
 	with ui.row().style("gap: 2rem"):
 		ui.space()
-		climb_to_ui(climbs["edie"], i, 0)
-		climb_to_ui(climbs["chris"], i, 1)
-		climb_to_ui(climbs["carrie"], i, 2)
-		climb_to_ui(climbs["james"], i, 3, True)
+		counter = 0
+		for climber in climbers:
+			climb_to_ui(climber, i, counter)
+			counter += 1
 ui.run()

@@ -68,61 +68,6 @@ def update(list, i, event, per):
 		sub_score += sum(1 for x in climber if x["done"])
 	sliderT.value = sub_score/58
 	totals[per].text = str(score) + "/" + str(len(list))
-#	global score
-#	global scoreT
-#	if event.value:
-#		score += 1
-#		scoreT += 1
-#	else:
-#		score += -1
-#		scoreT += -1
-	#sliderT.value = scoreT/58
-	#slider.value = score/14
-	#ts = str(score) + "/14"
-	#total.text = ts
-
-def on_check2(event):
-	global score2
-	global scoreT
-	if event.value:
-		score2 += 1
-		scoreT += 1
-	else:
-		score2 += -1
-		scoreT += -1
-	slider2.value = score2/14
-	sliderT.value = scoreT/58
-	ts = str(score2) + "/14"
-	total2.text = ts
-
-def on_check3(event):
-	global score3
-	global scoreT
-	if event.value:
-		scoreT += 1
-		score3+= 1
-	else:
-		scoreT += -1
-		score3 += -1
-	sliderT.value = scoreT/58
-	slider3.value = score3/14
-	ts = str(score3)+"/14"
-	total3.text = ts
-
-def on_check4(event):
-	global score4
-	global scoreT
-	if event.value:
-		scoreT += 1
-		score4 += 1
-	else:
-		scoreT += -1
-		score4 += -1
-	sliderT.value = scoreT/58
-	slider4.value = score4/16
-	ts = str(score4)+"/16"
-	total4.text = ts
-
 
 def climb_to_ui(list, i, per, james = False):
 	if i >= len(list):
@@ -132,6 +77,7 @@ def climb_to_ui(list, i, per, james = False):
 			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per))
 		else:
 			ui.checkbox("Lane: " + str(list[i]["lane"]) + " | Grade: " + list[i]["grade"], on_change= lambda event: update(list, i, event, per)).classes("w-92")
+
 for i in range(0, n_rows):
 	with ui.row().style("gap: 2rem"):
 		ui.space()
